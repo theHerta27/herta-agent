@@ -24,9 +24,9 @@ Harness没有增加“必须先搜索再读取”的流程分支。它仍然重�
 在当前隔离目录运行以下命令（只访问新建的演示文件，不调用模型）。搜索范围为演示仓库的`shop`目录，输入关键词`def add_tax`。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-search/demo.py
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-search/demo.py
 ```
 
 1. `SearchReadFixture.complete`返回`grep_code({"query":"def add_tax","path":"shop","limit":1})`。

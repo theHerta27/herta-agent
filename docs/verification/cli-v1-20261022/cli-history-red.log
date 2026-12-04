@@ -9,10 +9,10 @@ test_unknown_session_and_conflicting_options_are_safe_errors (test_cli_history.C
 FAIL: test_failed_turn_remains_recoverable (test_cli_history.CLIHistoryTests.test_failed_turn_remains_recoverable)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 68, in test_failed_turn_remains_recoverable
+  File "$REPO\backend\tests\test_cli_history.py", line 68, in test_failed_turn_remains_recoverable
     session_id = self.saved()
                  ^^^^^^^^^^^^
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 36, in saved
+  File "$REPO\backend\tests\test_cli_history.py", line 36, in saved
     self.assertEqual(result.returncode, 0, result.stderr)
 AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--repo REPO]
                    [--instructions PATH] [--message MESSAGE] [--trace]
@@ -20,17 +20,17 @@ AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--r
                    [--timeout TIMEOUT] [--tool-timeout TOOL_TIMEOUT]
                    [--demo-tools | --demo-read-file PATH]
                    [--demo-delay DEMO_DELAY]
-__main__.py: error: unrecognized arguments: --data-dir C:\Users\ADMINI~1\AppData\Local\Temp\tmpsu8fdils\state
+__main__.py: error: unrecognized arguments: --data-dir $USER_HOME\AppData\Local\Temp\tmpsu8fdils\state
 
 
 ======================================================================
 FAIL: test_list_is_local_and_does_not_create_another_session (test_cli_history.CLIHistoryTests.test_list_is_local_and_does_not_create_another_session)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 50, in test_list_is_local_and_does_not_create_another_session
+  File "$REPO\backend\tests\test_cli_history.py", line 50, in test_list_is_local_and_does_not_create_another_session
     session_id = self.saved()
                  ^^^^^^^^^^^^
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 36, in saved
+  File "$REPO\backend\tests\test_cli_history.py", line 36, in saved
     self.assertEqual(result.returncode, 0, result.stderr)
 AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--repo REPO]
                    [--instructions PATH] [--message MESSAGE] [--trace]
@@ -38,17 +38,17 @@ AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--r
                    [--timeout TIMEOUT] [--tool-timeout TOOL_TIMEOUT]
                    [--demo-tools | --demo-read-file PATH]
                    [--demo-delay DEMO_DELAY]
-__main__.py: error: unrecognized arguments: --data-dir C:\Users\ADMINI~1\AppData\Local\Temp\tmpaw1b9wb0\state
+__main__.py: error: unrecognized arguments: --data-dir $USER_HOME\AppData\Local\Temp\tmpaw1b9wb0\state
 
 
 ======================================================================
 FAIL: test_new_process_resumes_real_saved_history (test_cli_history.CLIHistoryTests.test_new_process_resumes_real_saved_history)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 42, in test_new_process_resumes_real_saved_history
+  File "$REPO\backend\tests\test_cli_history.py", line 42, in test_new_process_resumes_real_saved_history
     session_id = self.saved()
                  ^^^^^^^^^^^^
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 36, in saved
+  File "$REPO\backend\tests\test_cli_history.py", line 36, in saved
     self.assertEqual(result.returncode, 0, result.stderr)
 AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--repo REPO]
                    [--instructions PATH] [--message MESSAGE] [--trace]
@@ -56,14 +56,14 @@ AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--r
                    [--timeout TIMEOUT] [--tool-timeout TOOL_TIMEOUT]
                    [--demo-tools | --demo-read-file PATH]
                    [--demo-delay DEMO_DELAY]
-__main__.py: error: unrecognized arguments: --data-dir C:\Users\ADMINI~1\AppData\Local\Temp\tmpht21lmrq\state
+__main__.py: error: unrecognized arguments: --data-dir $USER_HOME\AppData\Local\Temp\tmpht21lmrq\state
 
 
 ======================================================================
 FAIL: test_read_tool_messages_and_context_diagnostics_survive_restart (test_cli_history.CLIHistoryTests.test_read_tool_messages_and_context_diagnostics_survive_restart)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 89, in test_read_tool_messages_and_context_diagnostics_survive_restart
+  File "$REPO\backend\tests\test_cli_history.py", line 89, in test_read_tool_messages_and_context_diagnostics_survive_restart
     self.assertEqual(result.returncode, 0, result.stderr)
 AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--repo REPO]
                    [--instructions PATH] [--message MESSAGE] [--trace]
@@ -71,17 +71,17 @@ AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--r
                    [--timeout TIMEOUT] [--tool-timeout TOOL_TIMEOUT]
                    [--demo-tools | --demo-read-file PATH]
                    [--demo-delay DEMO_DELAY]
-__main__.py: error: unrecognized arguments: --data-dir C:\Users\ADMINI~1\AppData\Local\Temp\tmpkv0cups6\state
+__main__.py: error: unrecognized arguments: --data-dir $USER_HOME\AppData\Local\Temp\tmpkv0cups6\state
 
 
 ======================================================================
 FAIL: test_resume_is_bound_to_selected_repository (test_cli_history.CLIHistoryTests.test_resume_is_bound_to_selected_repository)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 59, in test_resume_is_bound_to_selected_repository
+  File "$REPO\backend\tests\test_cli_history.py", line 59, in test_resume_is_bound_to_selected_repository
     session_id = self.saved()
                  ^^^^^^^^^^^^
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 36, in saved
+  File "$REPO\backend\tests\test_cli_history.py", line 36, in saved
     self.assertEqual(result.returncode, 0, result.stderr)
 AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--repo REPO]
                    [--instructions PATH] [--message MESSAGE] [--trace]
@@ -89,14 +89,14 @@ AssertionError: 2 != 0 : usage: __main__.py [-h] [--provider {demo,openai}] [--r
                    [--timeout TIMEOUT] [--tool-timeout TOOL_TIMEOUT]
                    [--demo-tools | --demo-read-file PATH]
                    [--demo-delay DEMO_DELAY]
-__main__.py: error: unrecognized arguments: --data-dir C:\Users\ADMINI~1\AppData\Local\Temp\tmpv5jwzf_p\state
+__main__.py: error: unrecognized arguments: --data-dir $USER_HOME\AppData\Local\Temp\tmpv5jwzf_p\state
 
 
 ======================================================================
 FAIL: test_unknown_session_and_conflicting_options_are_safe_errors (test_cli_history.CLIHistoryTests.test_unknown_session_and_conflicting_options_are_safe_errors)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_history.py", line 103, in test_unknown_session_and_conflicting_options_are_safe_errors
+  File "$REPO\backend\tests\test_cli_history.py", line 103, in test_unknown_session_and_conflicting_options_are_safe_errors
     self.assertEqual(result.returncode, 1, result.stderr)
 AssertionError: 2 != 1 : usage: __main__.py [-h] [--provider {demo,openai}] [--repo REPO]
                    [--instructions PATH] [--message MESSAGE] [--trace]
@@ -104,7 +104,7 @@ AssertionError: 2 != 1 : usage: __main__.py [-h] [--provider {demo,openai}] [--r
                    [--timeout TIMEOUT] [--tool-timeout TOOL_TIMEOUT]
                    [--demo-tools | --demo-read-file PATH]
                    [--demo-delay DEMO_DELAY]
-__main__.py: error: unrecognized arguments: --data-dir C:\Users\ADMINI~1\AppData\Local\Temp\tmpfm7m66_l\state --resume missing
+__main__.py: error: unrecognized arguments: --data-dir $USER_HOME\AppData\Local\Temp\tmpfm7m66_l\state --resume missing
 
 
 ----------------------------------------------------------------------

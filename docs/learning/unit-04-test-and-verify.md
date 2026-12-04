@@ -30,9 +30,9 @@
 三次人工确认分别是首次测试、编辑、再次测试；确认次数不等于`steps`。此顺序由明确标注的演示脚本决定，不是经过真实模型选择工具。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-test/demo.py
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-test/demo.py
 ```
 
 三行分别是：进入本教学目录、告诉Python从backend寻找Herta包、运行演示。按顺序在三次提示中输入`yes`并回车：第一次允许测试，预期出现`FAIL`和`3 != 2`；第二次允许把`return value + 2`改成`return value + 1`；第三次允许重测，预期出现`OK`、`status=passed`，最后`steps=5`。第一次失败是故意设置的错误，不是演示坏了。任意一次输入`no`就拒绝当次操作并结束任务。临时文件会在演示结束时清理，不修改你的项目代码。

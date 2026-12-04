@@ -32,9 +32,9 @@
 第一轮显示这句实际规则和`steps=1`；演示脚本修改自己的临时文件为`- 解释改动时给一个具体例子。`；第二轮通过同一Agent/Session显示新规则，`steps=1`，最后`两轮上下文指纹是否变化：True`。变化源自文件重读，不能解释成模型自行变聪明。另有测试在一次工具调用中间修改规则，确认同一Run仍使用原快照。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-instructions/demo.py
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-instructions/demo.py
 ```
 
 演示无须输入yes，不调用模型、不读取API Key，只创建并清理本次临时项目。若通过生产CLI使用`--instructions`，必须明确选择项目相对路径；本轮没有在真实模型模式发送任何文件。

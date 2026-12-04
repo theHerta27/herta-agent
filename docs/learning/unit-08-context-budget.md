@@ -65,10 +65,10 @@ Token是模型处理文字的单位，这里使用程序估算，不能当作精
 可选5分钟，无须修改代码或输入yes。分别运行：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 8192
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 32768
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 8192
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 32768
 ```
 
 找到最后的“Provider收到的完整任务轮次”和“Session保存的原始消息数”。尝试解释为什么前者会变化、后者都是12，以及为什么两个`context_sha256`相同仍不代表请求内容相同。以上表格和源码中的`package.messages/session.history`可作为提示。演示结束自动清理临时资料，不用配置Key。

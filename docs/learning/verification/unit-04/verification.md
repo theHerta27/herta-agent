@@ -1,6 +1,6 @@
 # 单元04执行记录
 
-日期：2026-10-21。目录`D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read`，分支`learning/unit-01-cli-read`。
+日期：2026-10-21。目录`$REPO`，分支`learning/unit-01-cli-read`。
 
 ## 上传检查点
 
@@ -19,7 +19,7 @@
 ## 实际最终命令
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -28,8 +28,8 @@ foreach ($taskEnvName in @([Environment]::GetEnvironmentVariables().Keys)) {
         [Environment]::SetEnvironmentVariable($taskEnvName, $null, 'Process')
     }
 }
-$env:HERTA_LIBREOFFICE = 'D:\Desktop\herta-agent\.local\libreoffice\unpacked\program\soffice.com'
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+$env:HERTA_LIBREOFFICE = '$REPO\.local\libreoffice\unpacked\program\soffice.com'
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
 ```
 
 完整回归使用经工具自动审查批准的本机环境，支持旧工作台的Windows目录句柄测试；没有因此调用模型或打开已有数据库。`backend-final.log`记录`Ran 400 tests in 128.584s; OK (skipped=3)`，退出码0，即397通过、3跳过。原有可选语音跳过原因分别为optional local voice runtime、opt-in GPU model、local voice models are optional。

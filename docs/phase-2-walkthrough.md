@@ -7,7 +7,7 @@
 在 PowerShell 中执行：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 .\.venv\Scripts\python.exe -m herta_agent --demo-tools --message '你好，黑塔'
 ```
 
@@ -76,11 +76,11 @@ backend/tests/
 
 ## 4. 建议精读这 5 个函数
 
-1. [ToolRegistry.definitions](D:/Desktop/herta-agent/backend/herta_agent/tools/registry.py)：从同一个 Pydantic 参数模型生成模型可见 schema。沿着 register/get 看名称如何对应 handler。
-2. [ToolExecutor.execute](D:/Desktop/herta-agent/backend/herta_agent/tools/executor.py)：依次查名称、解析并验证 JSON、等待异步 handler、返回统一结果。为什么捕获 Exception 却不捕获 CancelledError？
-3. [Agent.run](D:/Desktop/herta-agent/backend/herta_agent/runtime/agent.py)：工具分支用 continue 进入下一次模型请求，文本分支 return。重点看最后一个 Step 为什么不再执行工具。
-4. [Session.close_pending](D:/Desktop/herta-agent/backend/herta_agent/runtime/session.py)：为尚无结果的 id 补齐记录。已完成工具不被取消结果覆盖，每个调用只回填一次。
-5. [chat](D:/Desktop/herta-agent/backend/herta_agent/__main__.py)：Session 和 Runner 在多轮输入间保留，每个 runner.run 只执行当前一轮；结合 run_turn 的 Windows 唤醒定时器阅读。
+1. [ToolRegistry.definitions](../backend/herta_agent/tools/registry.py)：从同一个 Pydantic 参数模型生成模型可见 schema。沿着 register/get 看名称如何对应 handler。
+2. [ToolExecutor.execute](../backend/herta_agent/tools/executor.py)：依次查名称、解析并验证 JSON、等待异步 handler、返回统一结果。为什么捕获 Exception 却不捕获 CancelledError？
+3. [Agent.run](../backend/herta_agent/runtime/agent.py)：工具分支用 continue 进入下一次模型请求，文本分支 return。重点看最后一个 Step 为什么不再执行工具。
+4. [Session.close_pending](../backend/herta_agent/runtime/session.py)：为尚无结果的 id 补齐记录。已完成工具不被取消结果覆盖，每个调用只回填一次。
+5. [chat](../backend/herta_agent/__main__.py)：Session 和 Runner 在多轮输入间保留，每个 runner.run 只执行当前一轮；结合 run_turn 的 Windows 唤醒定时器阅读。
 
 用户原有的 agent.py、session.py 中文学习注释已保留。
 

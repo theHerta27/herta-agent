@@ -9,7 +9,7 @@
 先关闭旧桌面窗口，在 PowerShell 设置配置并启动：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 $env:HERTA_SERVICE_PROVIDER = 'openai'
 $env:HERTA_BASE_URL = 'https://你的服务地址/v1'
 $env:HERTA_MODEL = '你的模型名'

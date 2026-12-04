@@ -2,7 +2,7 @@
 
 # 单元02执行记录
 
-日期：2026-10-19。工作目录：`D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read`。
+日期：2026-10-19。工作目录：`$REPO`。
 分支仍为`learning/unit-01-cli-read`，基线`phase-6-ui@9ab9796d819216a64c783eeba75f7ac804441a23`。
 复用上一单元的未提交隔离目录；没有提交、合并或推送。
 
@@ -17,7 +17,7 @@
 复用现有虚拟环境，通过PYTHONPATH确保导入隔离目录而不是旧editable安装位置。完整回归命令如下，输出保存为`backend-final.log`，退出码0：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -26,8 +26,8 @@ foreach ($taskEnvName in @([Environment]::GetEnvironmentVariables().Keys)) {
         [Environment]::SetEnvironmentVariable($taskEnvName, $null, 'Process')
     }
 }
-$env:HERTA_LIBREOFFICE = 'D:\Desktop\herta-agent\.local\libreoffice\unpacked\program\soffice.com'
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+$env:HERTA_LIBREOFFICE = '$REPO\.local\libreoffice\unpacked\program\soffice.com'
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
 ```
 
 Windows原生句柄用例沿用上一单元已核实的运行要求，在获工具自动审查批准后于沙箱外运行本地回归；没有因此调用真实模型或扩大资料范围。HTTP协议用例使用MockTransport和fixture-key，不发到模型服务。
@@ -38,16 +38,16 @@ Windows原生句柄用例沿用上一单元已核实的运行要求，在获工�
 
 ```powershell
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend') + ';' + (Join-Path (Get-Location) 'backend/tests')
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli_read test_cli_search -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli_read test_cli_search -v
 ```
 
 其他已实际执行的检查与演示：
 
 ```powershell
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m ruff check backend evals/harness examples/cli-search
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m ruff format --check backend/herta_agent/cli.py backend/herta_agent/tools/coding backend/tests/test_cli_read.py backend/tests/test_cli_search.py examples/cli-search
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m ruff check backend evals/harness examples/cli-search
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m ruff format --check backend/herta_agent/cli.py backend/herta_agent/tools/coding backend/tests/test_cli_read.py backend/tests/test_cli_search.py examples/cli-search
 git diff --check
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-search/demo.py
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-search/demo.py
 ```
 
 规则检查通过，涉及9个Python文件的格式检查通过。全库格式本轮未重跑；上一单元记录的未改动`test_desktop_start_guard.py`格式问题保留。`git diff --check`退出码0，有LF/CRLF提示。`git diff --name-only`核实上述核心与旧服务目录没有改动。新建文件另由局部规则、格式及快照Diff检查覆盖。

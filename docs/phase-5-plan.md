@@ -8,7 +8,7 @@
 
 **技术：** Windows、项目独立Python 3.12、asyncio、Pydantic、HTTPX；SQLite使用标准库sqlite3及Store专用串行线程。FastAPI/Uvicorn只在Task 10引入并锁定兼容版本；不引入ORM、队列系统或UI依赖。
 
-**设计依据：** [已确认的Phase 5设计](D:/Desktop/herta-agent/docs/phase-5-design.md)。基线为phase-4-rag / ae72541ea9ea7c64d768d2b469c479a311661828。
+**设计依据：** [已确认的Phase 5设计](phase-5-design.md)。基线为phase-4-rag / ae72541ea9ea7c64d768d2b469c479a311661828。
 
 ## 全局约束
 
@@ -39,7 +39,7 @@
 
 每个任务按“写行为测试 → 确认预期失败 → 最小实现 → 定向测试 → 完整回归”执行。使用unittest，不迁移测试框架。故障/竞争测试优先用Event/Barrier控制先后，不用随意sleep猜时序；所有等待设置测试上限。
 
-下文 `backend/...` 均相对项目根目录 `D:\Desktop\herta-agent`；文件清单中的 `runtime/`、`storage/`、`service/`、`llm/`、`tools/` 简写均位于 `backend/herta_agent/` 下。每个新类型/方法是计划契约，可在实现中做不改变行为的局部命名调整，但必须同步调用方和测试；改变已确认语义须先讨论。
+下文 `backend/...` 均相对项目根目录 `$WORKSPACE\herta-agent`；文件清单中的 `runtime/`、`storage/`、`service/`、`llm/`、`tools/` 简写均位于 `backend/herta_agent/` 下。每个新类型/方法是计划契约，可在实现中做不改变行为的局部命名调整，但必须同步调用方和测试；改变已确认语义须先讨论。
 
 通用回归命令：
 
@@ -334,7 +334,7 @@ self.assertEqual((await store.get_run(run_id)).status, "completed")
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 .\.venv\Scripts\ruff.exe check backend
 .\.venv\Scripts\ruff.exe format --check backend
-git -c safe.directory=D:/Desktop/herta-agent diff --check
+git -c safe.directory=$WORKSPACE/herta-agent diff --check
 ```
 
 ## 设计覆盖与计划自检

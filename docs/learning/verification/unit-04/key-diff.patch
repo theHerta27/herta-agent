@@ -845,9 +845,9 @@ diff --git a/docs/learning/unit-04-test-and-verify.md b/docs/learning/unit-04-te
 +三次人工确认分别是首次测试、编辑、再次测试；确认次数不等于`steps`。此顺序由明确标注的演示脚本决定，不是经过真实模型选择工具。
 +
 +```powershell
-+Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
++Set-Location -LiteralPath '$REPO'
 +$env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-+& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-test/demo.py
++& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-test/demo.py
 +```
 +
 +## 关键设计取舍

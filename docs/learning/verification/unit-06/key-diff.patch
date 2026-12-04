@@ -489,9 +489,9 @@ diff --git a/docs/learning/unit-06-execution-trace.md b/docs/learning/unit-06-ex
 +真实输入为读取公开演示笔记：
 +
 +```powershell
-+Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
++Set-Location -LiteralPath '$REPO'
 +$env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-+& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m herta_agent --repo examples/cli-read --demo-read-file notes/demo.md --message '请读取演示笔记' --trace
++& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m herta_agent --repo examples/cli-read --demo-read-file notes/demo.md --message '请读取演示笔记' --trace
 +```
 +
 +实际链路是`main → run_cli创建TerminalEventSink → chat → run_turn → Agent.run(observer=...) → emit`。ReadDemoProvider在第1次请求提出read_file；Executor批准其只读调用，发出started，实际读取后沿TurnIO/Session提交结果，再发出completed；第2次请求接到工具结果后返回正文。

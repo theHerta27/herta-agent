@@ -6,7 +6,7 @@
 
 checkout原7项测试中有3个初始失败；wordcount原3测试通过但尚不支持JSON，旧测试通过不能证明新需求完成。新检查器核对实际行为，并从目标外模板计算原测试hash，原测试有任何变更都会失败；新增测试允许创建和修改。approval模板用于明确拒绝和外部编辑冲突，不是成功修改演示。
 
-最短现场步骤和已完成的真实记录见[面试演示](../../docs/DEMO.md)，完整结果见[2026-10-24验证](../../docs/verification/coding-cases-20261024/verification.md)。不必新建评测平台或先学习所有历史文档。
+可以跟着[任务演示](../../docs/DEMO.md)在本机运行，也可以直接查看[已保存的结果](../../docs/verification/coding-cases-20261024/verification.md)。
 
 ## 原平均值任务
 
@@ -16,7 +16,7 @@ checkout原7项测试中有3个初始失败；wordcount原3测试通过但尚不
 
 ## 准备（不调用模型）
 
-在当前教学分支根目录运行，Python需为3.12或以上：
+在仓库根目录运行，Python 需为 3.12 或以上：
 
 ```powershell
 $taskPrepared = python -B -X utf8 examples/coding-task/prepare.py | ConvertFrom-Json

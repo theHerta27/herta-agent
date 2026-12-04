@@ -84,7 +84,7 @@ Agent 使用现有工具读取资料并提出新 Markdown。聊天会展示与�
 项目内没有发现完整的千问模型。找到并接入的是 **BAAI/bge-large-zh**，位于：
 
 ```text
-C:\Users\Administrator\.cache\huggingface\hub\models--BAAI--bge-large-zh\snapshots\b5d9f5c027e87b6f0b6fa4b614f8f9cdc45ce0e8
+$USER_HOME\.cache\huggingface\hub\models--BAAI--bge-large-zh\snapshots\b5d9f5c027e87b6f0b6fa4b614f8f9cdc45ce0e8
 ```
 
 `auto` 默认发现本地模型；当前索引已用这个模型建立，20 个片段、1024 维。权重仅在本机加载，不自动下载；首次检索需要加载模型，之后复用。历史远端索引保留为独立版本。若权重移走，可用 `HERTA_LOCAL_EMBEDDING_MODEL` 指定完整模型目录。
@@ -124,7 +124,7 @@ V2.2–V2.6已实现文件执行、文档/知识、任务、人格/记忆/Skills
 本地 BGE 在既有 28 题检索集上覆盖了全部 21 个指定证据单元，4 个跨段问题都覆盖了所需片段。摘要对照验证了预算和文字保留行为；模型理解、工具路由、答案正确率、实际 Token 和费用仍未验收。详见 [评测报告](HARNESS_EVAL_REPORT.md) 和 [实施状态](IMPLEMENTATION_STATUS.md)。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 .\.venv\Scripts\ruff.exe check backend evals/harness
 .\.venv\Scripts\ruff.exe format --check backend evals/harness
@@ -147,7 +147,7 @@ $env:HERTA_EMBEDDING_PROVIDER = 'local'
 当前机器可直接启动。需要重新安装时，使用 uv 和 Node.js：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 $env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) '.local\python'
 $env:UV_CACHE_DIR = Join-Path (Get-Location) '.local\uv-cache'
 $env:UV_PROJECT_ENVIRONMENT = Join-Path (Get-Location) '.venv'

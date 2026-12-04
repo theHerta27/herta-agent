@@ -6,7 +6,7 @@
 
 目标是可解释的 Python CLI Coding Agent。要避免两种浪费：因为界面变化重写正确核心，或把旧桌面/旧 coding 分支整包搬来。当前用户已授权本单元的只读审计、Skill 和学习文档，不需要重复确认开始；下一实现单元仍需确认。
 
-主线本地与远端均为 `phase-6-ui@9ab9796`。旧 coding 候选以本机 `D:/Desktop/herta-agent-coding@e121d82` 为准；远端 `coding-agent@544d680` 是它的祖先，本地多出 `c8afb78` 和 `e121d82` 两个修复。没有切换、合并或推送任何分支。
+主线本地与远端均为 `phase-6-ui@9ab9796`。旧 coding 候选以本机 `$WORKSPACE/herta-agent-coding@e121d82` 为准；远端 `coding-agent@544d680` 是它的祖先，本地多出 `c8afb78` 和 `e121d82` 两个修复。没有切换、合并或推送任何分支。
 
 ## 核心原理
 

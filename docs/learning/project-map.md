@@ -1,6 +1,8 @@
 # Herta 项目地图
 
-2026-10-24面试收敛更新：只补真实任务证据和展示，不新增教学单元。先看[面试演示](../DEMO.md)，再看[本轮实际结果](../verification/coding-cases-20261024/verification.md)；包含跨模块修复、新功能新增、真实测试失败反馈、拒绝、冲突和原会话恢复。项目Python/pytest与上下文扩展本轮暂缓。
+[任务演示](../DEMO.md)介绍两个可运行的编码项目。[2026-10-24 的验证记录](../verification/coding-cases-20261024/verification.md)保留了模型修改代码、读取测试反馈，以及遇到拒绝、文件冲突和会话中断时的完整过程。
+
+旧日志里的 `$REPO`、`$WORKSPACE`、`$USER_HOME` 分别代指仓库目录、放项目的父目录和用户目录。复跑示例时请按任务演示里的相对路径操作。
 
 2026-10-22交付更新：当前已收敛为可单独安装的CLI v1，默认真实模式保存会话、可恢复。最新入口是`cli.main → run_cli → start_chat → chat/run_turn → CLIHistory.run → Agent.run`；StoredTurn与原SQLite复用。整体图与真实演示见[CLI架构](../architecture/cli-v1.md)，操作见[CLI指南](../CLI_GUIDE.md)。下列编号单元保留当时学习进度，不再作为后续开发目标。
 

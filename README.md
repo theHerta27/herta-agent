@@ -1,10 +1,16 @@
 # Herta Agent — 轻量级 CLI Coding Agent Harness
 
-在终端里指定一个项目，用自然语言交代编码任务，模型自己选择工具搜索代码、读取文件、提出修改并运行测试。Herta 用 Python 实现模型请求、工具执行、结果回填的主循环，并处理人工审批、编辑冲突、上下文和会话恢复。
+Herta 是一个可以在 Windows 终端里使用的编码助手。选好项目目录、写下任务后，模型会搜索和读取代码，提出修改。你可以先看差异再决定要不要写入，测试结果也会回到模型的下一轮对话。
 
 **技术栈：** Python · asyncio · Pydantic · httpx · SQLite · DeepSeek API（Tool Calling）· Rich / prompt_toolkit
 
-[安装与使用](docs/CLI_GUIDE.md) · [任务演示](docs/DEMO.md) · [核心调用链](docs/architecture/cli-v1.md) · [项目案例](https://herta27.top/posts/herta-cli-case-study/) · [个人博客](https://herta27.top/)
+[任务演示](docs/DEMO.md) · [安装与使用](docs/CLI_GUIDE.md) · [核心调用链](docs/architecture/cli-v1.md)
+
+## 给字频工具加上 JSON 输出
+
+在这个示例里，原有的文本输出要保留，同时新增 `--format json`。Herta 读完现有实现，写了输出模块和 5 项测试。第一次复测时，一条新增断言漏算了行末的换行。模型读到失败信息后修正了这条断言，再次运行时 8 项测试全部通过。独立检查还验证了中文与空输入，并核对了原有测试文件的内容。
+
+[查看完整执行过程](docs/verification/coding-cases-20261024/wordcount/trajectory.md) · [查看代码差异](docs/verification/coding-cases-20261024/wordcount/changes.diff) · [在本机运行这个示例](docs/DEMO.md#在自己的电脑上试一次)
 
 ## 核心流程
 
@@ -66,16 +72,6 @@ py -3.12 -m venv .venv-cli
 
 输入任务后开始交互，输入 `/exit` 退出。也可以双击 **启动CLI.cmd**，按提示选择项目目录。默认模型配置为 DeepSeek；可通过 `HERTA_BASE_URL`、`HERTA_MODEL`、`HERTA_API_KEY` 接入其他支持 Tool Calling 的兼容服务。
 
-## 跑一次编码演示
-
-在仓库根目录运行以下一行，新建一份未修复的演示项目并启动任务：
-
-```powershell
-.\启动CLI.cmd -Case checkout
-```
-
-演示 JSON 输出功能时，改为 `-Case wordcount`。编辑和测试均需确认；结束后终端会打印独立检查命令。先体验启动流程而不请求模型，可以加 `-Demo`，该模式只回显，不修改演示代码。
-
 ## 会话恢复
 
 ```powershell
@@ -97,5 +93,3 @@ $env:PYTHONPATH = 'backend'
 Herta 参考编码助手的公开机制，自行实现核心 Harness。当前工具重点支持 Python unittest；文件权限检查和人工审批用于控制操作，测试仍以当前用户权限执行。
 
 `main` 展示当前 CLI。旧桌面界面、角色互动与相关学习资料保留在历史目录和分支中，日常入口使用 **启动CLI.cmd**。
-
-[灰塔](https://github.com/theHerta27/graytower-agent) 是另一个独立项目：用 LangGraph / LangChain 面向游戏规则修复，进一步处理 Git 工作树、Docker 检查、项目记忆和人工交付。

@@ -201,10 +201,10 @@ Hermes 的 `agent/stream_delivery.py:285` 处理文本 delta 分发，工具结�
 
 | 顺序 | 函数 | 本次阅读问题 |
 | --- | --- | --- |
-| 1 | [_run_conversation_turn](D:/Desktop/herta-agent/references/hermes-agent-main/agent/conversation_loop.py:1429) | 为什么工具结果要回到同一个循环？ |
-| 2 | [run_tool_round](D:/Desktop/herta-agent/references/hermes-agent-main/agent/turn_tool_round.py:45) | 为什么先记录 assistant tool_calls？ |
-| 3 | [ToolRegistry.dispatch](D:/Desktop/herta-agent/references/hermes-agent-main/tools/registry.py:874) | 名字如何变成一次函数执行？ |
-| 4 | [build_system_prompt_parts](D:/Desktop/herta-agent/references/hermes-agent-main/agent/system_prompt.py:659) | 稳定身份与动态上下文放在哪里？ |
-| 5 | [InterruptControlMixin.interrupt](D:/Desktop/herta-agent/references/hermes-agent-main/agent/interrupt_control.py:109) | 取消信号如何跨到实际工作？ |
+| 1 | _run_conversation_turn (`references/hermes-agent-main/agent/conversation_loop.py:1429`) | 为什么工具结果要回到同一个循环？ |
+| 2 | run_tool_round (`references/hermes-agent-main/agent/turn_tool_round.py:45`) | 为什么先记录 assistant tool_calls？ |
+| 3 | ToolRegistry.dispatch (`references/hermes-agent-main/tools/registry.py:874`) | 名字如何变成一次函数执行？ |
+| 4 | build_system_prompt_parts (`references/hermes-agent-main/agent/system_prompt.py:659`) | 稳定身份与动态上下文放在哪里？ |
+| 5 | InterruptControlMixin.interrupt (`references/hermes-agent-main/agent/interrupt_control.py:109`) | 取消信号如何跨到实际工作？ |
 
 这些函数用于学习 Hermes，不要求照抄其长度和抽象层数。手动阅读命令与验收练习见 phase-0-walkthrough.md。

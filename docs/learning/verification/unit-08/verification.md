@@ -1,6 +1,6 @@
 # 单元08执行记录
 
-日期：2026-10-21。隔离工作区：`D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read`；分支`learning/unit-01-cli-read`。本单元基线为已上传的`683b38a78b30ff01cd68bc6cb850db3decb4b5fa`，之后没有提交或推送08。
+日期：2026-10-21。隔离工作区：`$REPO`；分支`learning/unit-01-cli-read`。本单元基线为已上传的`683b38a78b30ff01cd68bc6cb850db3decb4b5fa`，之后没有提交或推送08。
 
 ## 本轮上传
 
@@ -9,7 +9,7 @@
 提交`683b38a`：`feat: add guided test context trace and file creation units`，95文件。推送同一教学分支，未合并主线、未新建公开仓库或PR。GitHub API读取远端分支指针与该SHA一致；[上传检查点](upload-checkpoint.json)保存结果。
 
 ```powershell
-git -c safe.directory=D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read -c http.sslBackend=openssl -C 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read' push -u origin HEAD:refs/heads/learning/unit-01-cli-read
+git -c safe.directory=$REPO -c http.sslBackend=openssl -C '$REPO' push -u origin HEAD:refs/heads/learning/unit-01-cli-read
 gh api repos/theHerta27/herta-agent/git/ref/heads/learning/unit-01-cli-read --jq '.object.sha'
 ```
 
@@ -26,14 +26,14 @@ ContextEngine/Session/Provider/Executor/Registry/配置模型/存储、工具权
 以下是实际检查命令主体，均在隔离工作区运行。执行测试前设置PYTHONPATH指向该工作区backend（局部unittest额外包括backend/tests），设置UTF-8及PYTHONDONTWRITEBYTECODE，并从测试进程环境移除HERTA_*和DEEPSEEK_API_KEY，不打印凭据。完整旧后端回归仅重新加入HERTA_LIBREOFFICE，指向本机已有转换程序，供临时文档测试使用。
 
 ```powershell
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_context_engine test_context test_cli test_cli_trace test_project_context test_runtime_events -v
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli_context -v
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli_context test_context_engine test_context test_cli test_cli_trace test_project_context test_runtime_events -v
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
-& 'D:\Desktop\herta-agent\.venv\Scripts\ruff.exe' check backend/herta_agent/cli.py backend/tests/test_cli_context.py examples/cli-context/demo.py
-& 'D:\Desktop\herta-agent\.venv\Scripts\ruff.exe' format --check backend/herta_agent/cli.py backend/tests/test_cli_context.py examples/cli-context/demo.py
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 8192
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 32768
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_context_engine test_context test_cli test_cli_trace test_project_context test_runtime_events -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli_context -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli_context test_context_engine test_context test_cli test_cli_trace test_project_context test_runtime_events -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+& '$REPO\.venv\Scripts\ruff.exe' check backend/herta_agent/cli.py backend/tests/test_cli_context.py examples/cli-context/demo.py
+& '$REPO\.venv\Scripts\ruff.exe' format --check backend/herta_agent/cli.py backend/tests/test_cli_context.py examples/cli-context/demo.py
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 8192
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-context/demo.py --context-window 32768
 ```
 
 | 阶段 | 实际结果 | 原始记录 |

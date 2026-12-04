@@ -1,10 +1,10 @@
 # CLI v1只读审计验证记录
 
-日期：2026-10-22。工作区`D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read`，HEAD683b38a78b30ff01cd68bc6cb850db3decb4b5fa，加上此前未提交的单元08成果；保留全部原改动。本轮只写审计、来源证据、规划与协作约定。
+日期：2026-10-22。工作区`$REPO`，HEAD683b38a78b30ff01cd68bc6cb850db3decb4b5fa，加上此前未提交的单元08成果；保留全部原改动。本轮只写审计、来源证据、规划与协作约定。
 
 ## 实际本地检查
 
-Python可执行文件为`D:\Desktop\herta-agent\.venv\Scripts\python.exe`。测试前PYTHONPATH指向当前worktree的backend/backend/tests，并设置UTF-8和PYTHONDONTWRITEBYTECODE；从进程环境移除HERTA_*与DEEPSEEK_API_KEY，没有输出Key。
+Python可执行文件为`$REPO\.venv\Scripts\python.exe`。测试前PYTHONPATH指向当前worktree的backend/backend/tests，并设置UTF-8和PYTHONDONTWRITEBYTECODE；从进程环境移除HERTA_*与DEEPSEEK_API_KEY，没有输出Key。
 
 ```powershell
 python -B -X utf8 -m unittest discover -s backend/tests -p 'test_cli*.py' -v

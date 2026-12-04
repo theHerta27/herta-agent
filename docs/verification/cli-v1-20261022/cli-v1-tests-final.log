@@ -99,7 +99,7 @@ test_rejected_calls_never_claim_to_have_started_or_completed (test_cli_trace.Tra
 Ran 96 tests in 35.239s
 
 OK
-本次测试工作目录：C:\Users\Administrator\AppData\Local\Temp\tmpf510kz7c
+本次测试工作目录：$USER_HOME\AppData\Local\Temp\tmpf510kz7c
 实际程序及参数（报告路径执行时由程序临时创建）：
-D:\Desktop\herta-agent\.venv\Scripts\python.exe -I -B -X utf8 D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\herta_agent\tools\coding\test_worker.py C:\Users\Administrator\AppData\Local\Temp\tmpf510kz7c C:\Users\Administrator\AppData\Local\Temp\tmpf510kz7c\tests test*.py <owned-temporary-report>
+$REPO\.venv\Scripts\python.exe -I -B -X utf8 $REPO\backend\herta_agent\tools\coding\test_worker.py $USER_HOME\AppData\Local\Temp\tmpf510kz7c $USER_HOME\AppData\Local\Temp\tmpf510kz7c\tests test*.py <owned-temporary-report>
 将执行该项目的Python代码，具有当前账号权限；这不是沙箱。

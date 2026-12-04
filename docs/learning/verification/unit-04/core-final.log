@@ -19,7 +19,7 @@ test_actual_demo_fails_edits_and_passes_in_the_original_loop (test_cli_run_tests
 FAIL: test_timeout_and_repeated_cancel_reap_child_tree_before_return (test_cli_run_tests.CLITestExecutionTests.test_timeout_and_repeated_cancel_reap_child_tree_before_return) (cancel=False)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_run_tests.py", line 226, in test_timeout_and_repeated_cancel_reap_child_tree_before_return
+  File "$REPO\backend\tests\test_cli_run_tests.py", line 226, in test_timeout_and_repeated_cancel_reap_child_tree_before_return
     self.assertTrue(heartbeat.exists(), "timeout fixture must run before cancellation")
 AssertionError: False is not true : timeout fixture must run before cancellation
 
@@ -27,7 +27,7 @@ AssertionError: False is not true : timeout fixture must run before cancellation
 Ran 15 tests in 12.117s
 
 FAILED (failures=1)
-本次测试工作目录：C:\Users\Administrator\AppData\Local\Temp\tmpoicddo_e
+本次测试工作目录：$USER_HOME\AppData\Local\Temp\tmpoicddo_e
 实际程序及参数（报告路径执行时由程序临时创建）：
-D:\Desktop\herta-agent\.venv\Scripts\python.exe -I -B -X utf8 -X pycache_prefix=pycache D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\herta_agent\tools\coding\test_worker.py C:\Users\Administrator\AppData\Local\Temp\tmpoicddo_e C:\Users\Administrator\AppData\Local\Temp\tmpoicddo_e\tests test*.py <owned-temporary-report>
+$REPO\.venv\Scripts\python.exe -I -B -X utf8 -X pycache_prefix=pycache $REPO\backend\herta_agent\tools\coding\test_worker.py $USER_HOME\AppData\Local\Temp\tmpoicddo_e $USER_HOME\AppData\Local\Temp\tmpoicddo_e\tests test*.py <owned-temporary-report>
 将执行该项目的Python代码，具有当前账号权限；这不是沙箱。

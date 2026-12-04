@@ -46,7 +46,7 @@ Agent Loop 没有新增 RAG 分支。Persona 仍每轮重新加载、同轮保�
 在本项目根目录的 PowerShell 中运行。聊天与 Embedding 地址、模型和 Key 分开设置；地址是服务根地址，通常带 `/v1`，不要把 `/embeddings` 或 `/chat/completions` 拼入 Base URL。占位地址/模型必须换成实际服务支持的值。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 $env:HERTA_EMBEDDING_BASE_URL = 'https://你的Embedding服务/v1'
 $env:HERTA_EMBEDDING_MODEL = '你的Embedding模型'
 $env:HERTA_BASE_URL = 'https://你的聊天服务/v1'

@@ -2,7 +2,7 @@
 
 目标：在现有 Windows Agent 上接入有来源、可独立检查和评测的角色事实 RAG。
 
-依据：[最小设计](D:/Desktop/herta-agent/docs/phase-4-design.md)。用户现已授权编码，独立配置远程兼容API；采用TDD按任务逐项验证。Embedding适配器与本地索引可按明确接口分工实现，最终统一集成审查。
+依据：[最小设计](phase-4-design.md)。用户现已授权编码，独立配置远程兼容API；采用TDD按任务逐项验证。Embedding适配器与本地索引可按明确接口分工实现，最终统一集成审查。
 
 技术边界：Python 3.12、Pydantic、asyncio、HTTPX；只新增NumPy用于矩阵检索。仅一个远程Embedding适配器，Key仅来自环境且不序列化；不实现本机模型。词面baseline不在必做清单内。
 

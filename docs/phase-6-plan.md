@@ -8,7 +8,7 @@
 
 **技术：** Electron / React / TypeScript / Vite，CSS Tokens；小型Markdown/图标库按需选；Vitest + React Testing Library做关键行为测试，Playwright做Electron集成。实施时锁定兼容版本，不在规划期安装或生成工程。
 
-**设计依据：** [phase-6-ui-design.md](D:/Desktop/herta-agent/docs/phase-6-ui-design.md)。所有尺寸、状态含义、Settings决策以该文档为准。
+**设计依据：** [phase-6-ui-design.md](phase-6-ui-design.md)。所有尺寸、状态含义、Settings决策以该文档为准。
 
 ## 全局约束与入口
 
@@ -160,7 +160,7 @@ npm --prefix frontend run test:e2e     # 明确的离线Electron夹具环境
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 .\.venv\Scripts\ruff.exe check backend frontend/desktop
 .\.venv\Scripts\ruff.exe format --check backend frontend/desktop
-git -c safe.directory=D:/Desktop/herta-agent diff --check
+git -c safe.directory=$WORKSPACE/herta-agent diff --check
 ```
 
 **验收结束：** Phase 6可用闭环完成后停止；不进入Phase 7安装包/Python分发，也不自行动工未获批准的后端错误契约改进。

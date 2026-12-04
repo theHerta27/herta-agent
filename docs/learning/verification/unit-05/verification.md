@@ -1,6 +1,6 @@
 # 单元05执行记录
 
-日期：2026-10-21。目录`D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read`，分支`learning/unit-01-cli-read`。
+日期：2026-10-21。目录`$REPO`，分支`learning/unit-01-cli-read`。
 
 ## 基线与范围
 
@@ -13,7 +13,7 @@ HEAD和此前已核验的私密远端仍是`e765b48059379ae79e0b62744d98dd6b3563
 使用主仓已有Python 3.12.13；没有使用worktree内另一份Python。所有模型调用保持关闭。完整回归的真实命令：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -22,8 +22,8 @@ foreach ($taskEnvName in @([Environment]::GetEnvironmentVariables().Keys)) {
         [Environment]::SetEnvironmentVariable($taskEnvName, $null, 'Process')
     }
 }
-$env:HERTA_LIBREOFFICE = 'D:\Desktop\herta-agent\.local\libreoffice\unpacked\program\soffice.com'
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+$env:HERTA_LIBREOFFICE = '$REPO\.local\libreoffice\unpacked\program\soffice.com'
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
 ```
 
 旧Windows目录句柄测试沿用经工具自动审查批准的本机执行环境；不因此访问私人资料或调用模型。`backend-final.log`记录409项、128.489秒、`OK (skipped=3)`，退出0，即406通过。跳过仍是旧语音专用解释器不存在、GPU语音验收未显式开启、本机TTS/ASR运行时/模型不可用；不是本单元新增依赖，也不能宣称语音验收通过。

@@ -1,6 +1,6 @@
 # 单元07执行记录
 
-日期：2026-10-21。工作目录`D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read`，分支`learning/unit-01-cli-read`。HEAD仍为e765b48059379ae79e0b62744d98dd6b3563688a（此前01～03私密备份），本轮没有提交、推送、合并或发布。
+日期：2026-10-21。工作目录`$REPO`，分支`learning/unit-01-cli-read`。HEAD仍为e765b48059379ae79e0b62744d98dd6b3563688a（此前01～03私密备份），本轮没有提交、推送、合并或发布。
 
 ## 范围与基线
 
@@ -10,10 +10,10 @@
 
 ## 实际命令和结果
 
-使用主仓既有Python3.12.13，所有python调用实际为`D:/Desktop/herta-agent/.venv/Scripts/python.exe`；没有安装或升级依赖。完整回归：
+使用主仓既有Python3.12.13，所有python调用实际为`$REPO/.venv/Scripts/python.exe`；没有安装或升级依赖。完整回归：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -22,8 +22,8 @@ foreach ($taskEnvName in @([Environment]::GetEnvironmentVariables().Keys)) {
         [Environment]::SetEnvironmentVariable($taskEnvName, $null, 'Process')
     }
 }
-$env:HERTA_LIBREOFFICE = 'D:\Desktop\herta-agent\.local\libreoffice\unpacked\program\soffice.com'
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+$env:HERTA_LIBREOFFICE = '$REPO\.local\libreoffice\unpacked\program\soffice.com'
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
 ```
 
 旧Windows目录句柄测试沿用经工具自动审查批准的本机环境；不因此读取私人资料或调用模型。backend-final.log实际为429项、129.131秒、`OK (skipped=3)`，退出0：426通过。3项跳过仍是旧语音专用解释器、本机GPU语音验收未开启、本机TTS/ASR环境不可用；不能当作语音通过。

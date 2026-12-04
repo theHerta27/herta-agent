@@ -16,7 +16,7 @@ test_unsupported_publish_fails_without_a_fallback_write (test_cli_create.CreateT
 FAIL: test_path_content_and_preview_boundaries_do_not_create_files (test_cli_create.CreateTests.test_path_content_and_preview_boundaries_do_not_create_files) (path="'new.py'", code='not_text')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\tests\test_cli_create.py", line 172, in test_path_content_and_preview_boundaries_do_not_create_files
+  File "$REPO\backend\tests\test_cli_create.py", line 172, in test_path_content_and_preview_boundaries_do_not_create_files
     self.assertEqual(result.error.code, code)
 AssertionError: 'invalid_arguments' != 'not_text'
 - invalid_arguments

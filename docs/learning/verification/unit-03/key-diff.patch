@@ -863,9 +863,9 @@ diff --git a/docs/learning/unit-03-confirmed-edit.md b/docs/learning/unit-03-con
 +运行方式（每次使用新建临时文件，结束后清理）：
 +
 +```powershell
-+Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
++Set-Location -LiteralPath '$REPO'
 +$env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-+& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-edit/demo.py
++& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-edit/demo.py
 +```
 +
 +## 关键设计取舍

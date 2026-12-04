@@ -2,7 +2,7 @@
 
 # 单元03执行记录
 
-日期：2026-10-21。目录：`D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read`。
+日期：2026-10-21。目录：`$REPO`。
 分支：`learning/unit-01-cli-read`；HEAD仍为`9ab9796d819216a64c783eeba75f7ac804441a23`。
 用户明确要求开发单元03，单元内自主完成测试/修复，结束暂停。本轮没有提交、合并或推送。
 
@@ -19,7 +19,7 @@
 沿用现有Python环境，通过PYTHONPATH确保导入隔离目录。完整最终回归使用下列命令，输出保存到`backend-final.log`：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -28,8 +28,8 @@ foreach ($taskEnvName in @([Environment]::GetEnvironmentVariables().Keys)) {
         [Environment]::SetEnvironmentVariable($taskEnvName, $null, 'Process')
     }
 }
-$env:HERTA_LIBREOFFICE = 'D:\Desktop\herta-agent\.local\libreoffice\unpacked\program\soffice.com'
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+$env:HERTA_LIBREOFFICE = '$REPO\.local\libreoffice\unpacked\program\soffice.com'
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
 ```
 
 工具自动审查批准后，在沙箱外运行本机Windows原生句柄测试；不扩大模型或私人资料授权。最终退出码0：`Ran 385 tests in 109.956s; OK (skipped=3)`，即382通过、3跳过。跳过原因沿用可选语音环境：`optional local voice runtime`、`opt-in GPU model`、`local voice models are optional`。只有其中一项明确是GPU模型验收。
@@ -46,7 +46,7 @@ python -m unittest test_cli_edit test_cli_read test_cli_search test_tool_permiss
 python -m unittest test_cli_edit test_tool_permissions -v
 ```
 
-上述`python`均通过实际路径`D:\Desktop\herta-agent\.venv\Scripts\python.exe -B -X utf8`执行；简写不表示调用过另一个系统Python。HTTP协议测试走MockTransport和专用fixture-key，未请求任何模型服务。
+上述`python`均通过实际路径`$REPO\.venv\Scripts\python.exe -B -X utf8`执行；简写不表示调用过另一个系统Python。HTTP协议测试走MockTransport和专用fixture-key，未请求任何模型服务。
 
 规则检查实际命令：`python -m ruff check backend evals/harness examples/cli-read examples/cli-search examples/cli-edit`，通过。格式检查用`ruff format --check`指定本轮12个Python文件，结果`12 files already formatted`；具体文件见来源清单。未重跑全库格式检查，前两单元已记录的原有`test_desktop_start_guard.py`换行问题保留，没有修改该文件。
 

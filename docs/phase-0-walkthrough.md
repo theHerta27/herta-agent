@@ -36,10 +36,10 @@
 
 ## 3. 在桌面新文件夹中复现
 
-下面是给你手动执行的 PowerShell 命令。示例使用 `D:\Desktop\herta-agent-study`，与本次项目分开。为了避免覆盖已有学习成果，第一段在同名目录已存在时会停止；此时改一个新名称。
+下面是给你手动执行的 PowerShell 命令。示例使用 `$WORKSPACE\herta-agent-study`，与本次项目分开。为了避免覆盖已有学习成果，第一段在同名目录已存在时会停止；此时改一个新名称。
 
 ```powershell
-$studyRoot = 'D:\Desktop\herta-agent-study'
+$studyRoot = '$WORKSPACE\herta-agent-study'
 if (Test-Path -LiteralPath $studyRoot) {
     throw '这个目录已经存在，请改用一个新的学习目录名。'
 }
@@ -48,7 +48,7 @@ foreach ($folder in @('docs', 'references', 'LICENSES')) {
     New-Item -ItemType Directory -Path (Join-Path $studyRoot $folder) | Out-Null
 }
 
-Copy-Item -LiteralPath 'D:\Desktop\herta-agent\hermes-agent-main.zip' `
+Copy-Item -LiteralPath '$REPO\hermes-agent-main.zip' `
     -Destination (Join-Path $studyRoot 'hermes-agent-main.zip')
 Get-FileHash -LiteralPath (Join-Path $studyRoot 'hermes-agent-main.zip') -Algorithm SHA256
 ```

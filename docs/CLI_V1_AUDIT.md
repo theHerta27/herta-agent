@@ -6,7 +6,7 @@
 
 ## 基线与边界
 
-- 工作目录：`D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read`，分支`learning/unit-01-cli-read`，HEAD为`683b38a78b30ff01cd68bc6cb850db3decb4b5fa`。单元08的未提交源码、测试、示例与文档继续保留，没有重置工作区。
+- 工作目录：`$REPO`，分支`learning/unit-01-cli-read`，HEAD为`683b38a78b30ff01cd68bc6cb850db3decb4b5fa`。单元08的未提交源码、测试、示例与文档继续保留，没有重置工作区。
 - 主目录仍为`phase-6-ui@9ab9796d819216a64c783eeba75f7ac804441a23`，原有文档改动未覆盖。旧桌面业务、用户数据库及模型不迁移、不清空。
 - 本轮只读检查业务代码、查阅上游、运行离线测试，新增审计和证据；同步AGENTS协作约定与规划记录。没有产品代码修改、依赖安装、付费模型调用、提交或推送。
 
@@ -33,8 +33,8 @@
 使用现有Python3.12环境，PYTHONPATH明确指向当前工作区backend及backend/tests；测试进程移除HERTA_*和DEEPSEEK_API_KEY，不打印凭据。CLI组含新建临时文件/Windows测试进程，按原有边界在沙箱外运行；没有执行已有私人项目。
 
 ```powershell
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -p 'test_cli*.py' -v
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_runtime test_runtime_commits test_runtime_events test_runtime_streaming test_tool_loop test_tool_permissions test_tool_provider test_tools test_context test_context_engine test_project_context test_provider test_provider_env test_provider_streaming test_session_store -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -p 'test_cli*.py' -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_runtime test_runtime_commits test_runtime_events test_runtime_streaming test_tool_loop test_tool_permissions test_tool_provider test_tools test_context test_context_engine test_project_context test_provider test_provider_env test_provider_streaming test_session_store -v
 ```
 
 - CLI相关84项通过，27.825秒；核心相关103项通过，6.508秒；两组不重叠，共187项，均无跳过。

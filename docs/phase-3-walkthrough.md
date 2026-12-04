@@ -5,7 +5,7 @@
 ## 1. 运行当前成果
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 .\.venv\Scripts\python.exe -m herta_agent --demo-tools --message '解释一下 Context Builder'
 ```
 
@@ -64,11 +64,11 @@ Run 开始后改文件：当前 Run 的所有 Step 继续使用原快照。下�
 
 ## 4. 最值得阅读的 5 个函数
 
-1. [PersonaContextBuilder.snapshot](D:/Desktop/herta-agent/backend/herta_agent/persona.py)：错误必须在调用模型前变成 ContextError；为什么每轮重新加载、而不退回旧文本？
-2. [ContextSnapshot.__post_init__](D:/Desktop/herta-agent/backend/herta_agent/runtime/context.py)：冻结正文，并计算实际注入文本的指纹。
-3. [ContextSnapshot.build_messages](D:/Desktop/herta-agent/backend/herta_agent/runtime/context.py)：保持历史原样，只在最前添加一次 system。
-4. [Agent.run](D:/Desktop/herta-agent/backend/herta_agent/runtime/agent.py)：对照 Phase 2 看 context 的三处调用。循环如何在不知道角色文件位置的情况下工作？
-5. [run_cli](D:/Desktop/herta-agent/backend/herta_agent/__main__.py)：如何在程序入口选择必需文件，把具体加载器注入通用 Runtime？
+1. [PersonaContextBuilder.snapshot](../backend/herta_agent/persona.py)：错误必须在调用模型前变成 ContextError；为什么每轮重新加载、而不退回旧文本？
+2. [ContextSnapshot.__post_init__](../backend/herta_agent/runtime/context.py)：冻结正文，并计算实际注入文本的指纹。
+3. [ContextSnapshot.build_messages](../backend/herta_agent/runtime/context.py)：保持历史原样，只在最前添加一次 system。
+4. [Agent.run](../backend/herta_agent/runtime/agent.py)：对照 Phase 2 看 context 的三处调用。循环如何在不知道角色文件位置的情况下工作？
+5. [run_cli](../backend/herta_agent/__main__.py)：如何在程序入口选择必需文件，把具体加载器注入通用 Runtime？
 
 ## 5. 文件格式、哈希与失败语义
 
@@ -88,9 +88,9 @@ soul.md 是 UTF-8 Markdown 文本，可带 UTF-8 BOM。加载器去掉开头 BOM
 
 ```powershell
 # 创建专用练习文件，不改项目正式人格。
-$phase3Soul = Join-Path 'D:\Desktop\herta-agent\.local' 'phase3-practice-soul.md'
-Copy-Item -LiteralPath 'D:\Desktop\herta-agent\persona\soul.md' -Destination $phase3Soul
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -m herta_agent --soul $phase3Soul
+$phase3Soul = Join-Path '$REPO\.local' 'phase3-practice-soul.md'
+Copy-Item -LiteralPath '$REPO\persona\soul.md' -Destination $phase3Soul
+& '$REPO\.venv\Scripts\python.exe' -m herta_agent --soul $phase3Soul
 ```
 
 发送一条消息，记录哈希。另开编辑器修改练习文件，下一轮哈希应改变。再把练习文件清空并保存，下一轮应报错；填回有效文本后继续输入，应恢复且保留先前对话。

@@ -7,7 +7,7 @@
 在 PowerShell 运行：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 npm --prefix frontend run dev
 ```
 
@@ -41,7 +41,7 @@ Main 不依赖当前工作目录，使用绝对路径定位 `.venv/Scripts/pytho
 当前验证环境为 Windows 10、Node 22.16.0、Python 3.12.13，依赖由 package-lock.json 固定。Vite 6.4.3 与现有 Node 版本兼容。新环境先按 README 建立 Python `.venv`，再安装前端：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\frontend'
+Set-Location -LiteralPath '$REPO\frontend'
 npm ci
 npx install-electron --no
 ```
@@ -49,7 +49,7 @@ npx install-electron --no
 Electron 安装需下载官方 Windows 二进制。本次下载经本机代理完成，按 Electron 包提供的 SHA256 校验；代理配置没有写入项目。Key 仍只从启动环境读取，不写入前端配置或日志。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 npm --prefix frontend run typecheck
 npm --prefix frontend run lint
 npm --prefix frontend test

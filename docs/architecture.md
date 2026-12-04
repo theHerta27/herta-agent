@@ -338,7 +338,7 @@ V1 不做：MCP、Skill system、长期 Memory、USER.md、自改进、多 Agent
 
 ## 11. Phase 5 实际落地
 
-具体设计和12项任务见 [Phase 5 设计](D:/Desktop/herta-agent/docs/phase-5-design.md)、[计划](D:/Desktop/herta-agent/docs/phase-5-plan.md)；启动与学习入口见 [教程](D:/Desktop/herta-agent/docs/phase-5-walkthrough.md)。
+具体设计和12项任务见 [Phase 5 设计](phase-5-design.md)、[计划](phase-5-plan.md)；启动与学习入口见 [教程](phase-5-walkthrough.md)。
 
 实际新增 storage/ 与 service/；原 CLI 不变。Agent Loop 依赖 TurnIO/EventSink，MemoryTurn 维持 CLI 内存行为，PersistentTurn 保证数据库先提交再更新内存。SQLite 连接由单独线程拥有，Run 由 asyncio 任务拥有；这不是后台等待队列。默认跨 Session 最多4个活跃 Run，同 Session 互斥；达到上限立即拒绝。
 

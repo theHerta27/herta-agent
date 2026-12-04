@@ -179,7 +179,7 @@ Phase 1 不实现工具执行、Persona、RAG、FastAPI、Electron 或 SSE。
 - [x] 聊天复用目录选择/共享、真实预览与原生确认、执行收据及共享范围内结果读取；保存后同一ChatStore续接原会话，保留草稿。
 - [x] 本地确定性Provider和真实Electron验收成功/取消/冲突/撤销授权、迟到刷新、续接拒绝重试；明确不证明真实模型路由质量。
 - [x] 一次独立审查、必要修复、可用构建与简短操作说明；将已验证树快进集成回phase-6-ui。
-- 暂不新建公开仓库；真实DeepSeek验收仍未授权。工作目录D:/Desktop/herta-agent-notes-loop，基线d36a8ad。
+- 暂不新建公开仓库；真实DeepSeek验收仍未授权。工作目录$WORKSPACE/herta-agent-notes-loop，基线d36a8ad。
 
 ## 2026-10-19 教学单元01：CLI读取真实文件
 

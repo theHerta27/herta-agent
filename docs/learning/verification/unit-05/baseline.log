@@ -71,7 +71,7 @@ test_tool_visibility_is_dynamic_and_does_not_grant_permissions (test_tools.ToolT
 Ran 68 tests in 18.444s
 
 OK
-本次测试工作目录：C:\Users\Administrator\AppData\Local\Temp\tmp_yd2f_y5
+本次测试工作目录：$USER_HOME\AppData\Local\Temp\tmp_yd2f_y5
 实际程序及参数（报告路径执行时由程序临时创建）：
-D:\Desktop\herta-agent\.venv\Scripts\python.exe -I -B -X utf8 D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read\backend\herta_agent\tools\coding\test_worker.py C:\Users\Administrator\AppData\Local\Temp\tmp_yd2f_y5 C:\Users\Administrator\AppData\Local\Temp\tmp_yd2f_y5\tests test*.py <owned-temporary-report>
+$REPO\.venv\Scripts\python.exe -I -B -X utf8 $REPO\backend\herta_agent\tools\coding\test_worker.py $USER_HOME\AppData\Local\Temp\tmp_yd2f_y5 $USER_HOME\AppData\Local\Temp\tmp_yd2f_y5\tests test*.py <owned-temporary-report>
 将执行该项目的Python代码，具有当前账号权限；这不是沙箱。

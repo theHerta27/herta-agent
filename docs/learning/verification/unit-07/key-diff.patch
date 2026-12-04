@@ -678,9 +678,9 @@ diff --git a/docs/learning/unit-07-confirmed-create.md b/docs/learning/unit-07-c
 +演示命令：
 +
 +```powershell
-+Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
++Set-Location -LiteralPath '$REPO'
 +$env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
-+& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 examples/cli-create/demo.py
++& '$REPO\.venv\Scripts\python.exe' -B -X utf8 examples/cli-create/demo.py
 +```
 +
 +预览中`--- /dev/null`表示旧文件不存在，是差异格式的记法，不是在Windows读写一个/dev/null目录；`+++ b/answer.py`表示新文件，`+answer = 42`是准备新增的一行。此时目标尚未创建。

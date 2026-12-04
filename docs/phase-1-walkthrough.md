@@ -9,7 +9,7 @@
 打开 PowerShell，执行：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 .\.venv\Scripts\python.exe --version
 .\.venv\Scripts\python.exe -m herta_agent --message '你好'
 ```
@@ -103,11 +103,11 @@ System Message 每次请求添加一次，但不保存在普通会话历史里�
 
 | 阅读顺序 | 函数 | 重点 |
 | --- | --- | --- |
-| 1 | [Agent.run](D:/Desktop/herta-agent/backend/herta_agent/runtime/agent.py:19) | 一轮输入如何形成请求、保存输出和清理状态 |
-| 2 | [Session.begin_turn](D:/Desktop/herta-agent/backend/herta_agent/runtime/session.py:21) | 为什么先拒绝同会话重叠执行，再追加用户消息 |
-| 3 | [OpenAICompatibleProvider.complete](D:/Desktop/herta-agent/backend/herta_agent/llm/openai_compatible.py:39) | HTTP 请求发送的究竟是什么，与 Runtime 如何隔开 |
-| 4 | [OpenAICompatibleProvider._parse_reply](D:/Desktop/herta-agent/backend/herta_agent/llm/openai_compatible.py:64) | 为什么 HTTP 200 不一定意味着得到有效完整回答 |
-| 5 | [run_cli](D:/Desktop/herta-agent/backend/herta_agent/__main__.py:47) | 谁创建配置和网络客户端，谁负责关闭资源 |
+| 1 | [Agent.run](../backend/herta_agent/runtime/agent.py#L19) | 一轮输入如何形成请求、保存输出和清理状态 |
+| 2 | [Session.begin_turn](../backend/herta_agent/runtime/session.py#L21) | 为什么先拒绝同会话重叠执行，再追加用户消息 |
+| 3 | [OpenAICompatibleProvider.complete](../backend/herta_agent/llm/openai_compatible.py#L39) | HTTP 请求发送的究竟是什么，与 Runtime 如何隔开 |
+| 4 | [OpenAICompatibleProvider._parse_reply](../backend/herta_agent/llm/openai_compatible.py#L64) | 为什么 HTTP 200 不一定意味着得到有效完整回答 |
+| 5 | [run_cli](../backend/herta_agent/__main__.py#L47) | 谁创建配置和网络客户端，谁负责关闭资源 |
 
 第一遍只读这些函数。第二遍再打开 messages.py、config.py 和测试，不需要从所有文件的第一行开始逐字读。
 
@@ -129,10 +129,10 @@ Windows 的管道默认编码可能不是 UTF-8。CLI 入口仅对重定向的�
 
 ## 6. 在你的学习目录里按顺序实现
 
-如果你已在 Phase 0 建立 `D:\Desktop\herta-agent-study`，直接用它。没有建立也可以先新建；不要把我的 .venv 复制过去。
+如果你已在 Phase 0 建立 `$WORKSPACE\herta-agent-study`，直接用它。没有建立也可以先新建；不要把我的 .venv 复制过去。
 
 ```powershell
-$studyRoot = 'D:\Desktop\herta-agent-study'
+$studyRoot = '$WORKSPACE\herta-agent-study'
 New-Item -ItemType Directory -Path $studyRoot -Force | Out-Null
 Set-Location -LiteralPath $studyRoot
 foreach ($folder in @('backend\herta_agent\runtime', 'backend\herta_agent\llm', 'backend\tests')) {

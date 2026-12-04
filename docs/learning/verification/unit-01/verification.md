@@ -2,7 +2,7 @@
 
 # 单元01执行记录
 
-工作目录：`D:/Desktop/herta-agent/.local/worktrees/unit-01-cli-read`。
+工作目录：`$REPO`。
 分支：`learning/unit-01-cli-read`，基线`9ab9796d819216a64c783eeba75f7ac804441a23`。
 主目录原有未提交改动保留；当前单元未提交或推送。
 
@@ -11,7 +11,7 @@
 复用原主目录已有Python虚拟环境，通过PYTHONPATH明确导入隔离目录的backend，避免editable install指向旧目录。每次全量运行移除HERTA_*和DEEPSEEK_API_KEY，再仅为旧文档测试设置本机已有LibreOffice路径；没有打印或使用真实密钥，没有下载依赖。
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent\.local\worktrees\unit-01-cli-read'
+Set-Location -LiteralPath '$REPO'
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend')
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -20,8 +20,8 @@ foreach ($taskEnvName in @([Environment]::GetEnvironmentVariables().Keys)) {
         [Environment]::SetEnvironmentVariable($taskEnvName, $null, 'Process')
     }
 }
-$env:HERTA_LIBREOFFICE = 'D:\Desktop\herta-agent\.local\libreoffice\unpacked\program\soffice.com'
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
+$env:HERTA_LIBREOFFICE = '$REPO\.local\libreoffice\unpacked\program\soffice.com'
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest discover -s backend/tests -v
 ```
 
 Windows原生文件句柄测试须在本机足够权限的终端运行；沙箱内首次失败不是通过。受控HTTP测试使用MockTransport，API Key是专门的fixture-key，不发送到网络。
@@ -30,7 +30,7 @@ Windows原生文件句柄测试须在本机足够权限的终端运行；沙箱�
 
 ```powershell
 $env:PYTHONPATH = (Join-Path (Get-Location) 'backend') + ';' + (Join-Path (Get-Location) 'backend/tests')
-& 'D:\Desktop\herta-agent\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli test_cli_read test_persona_integration test_rag_integration -v
+& '$REPO\.venv\Scripts\python.exe' -B -X utf8 -m unittest test_cli test_cli_read test_persona_integration test_rag_integration -v
 ```
 
 ## 记录索引

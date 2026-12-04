@@ -27,7 +27,7 @@ Phase 4 工程链路已完成，**真实 RAG 效果仍未验收**。Phase 5 的�
 在第一个终端启动明确的离线演示：
 
 ```powershell
-Set-Location -LiteralPath 'D:\Desktop\herta-agent'
+Set-Location -LiteralPath '$WORKSPACE\herta-agent'
 .\.venv\Scripts\python.exe -m herta_agent.service --provider demo
 ```
 
@@ -111,7 +111,7 @@ Windows 子进程测试动态绑定端口，通过 health 等待就绪，在中�
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 .\.venv\Scripts\ruff.exe check backend
 .\.venv\Scripts\ruff.exe format --check backend
-git -c safe.directory=D:/Desktop/herta-agent diff --check
+git -c safe.directory=$WORKSPACE/herta-agent diff --check
 ```
 
 新增 FastAPI/Uvicorn 由 uv 锁定，原有依赖版本未升级。本环境官方 PyPI TLS 失败后使用公开清华镜像，地址记录在 pyproject.toml/uv.lock。服务生命周期使用 FastAPI 的 lifespan 入口，参见 [官方说明](https://fastapi.tiangolo.com/advanced/events/)。
